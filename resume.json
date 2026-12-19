@@ -1,0 +1,168 @@
+{
+  // =========================================================================
+  // PRANAV PATEL — PORTFOLIO CONFIGURATION FILE (resume.json)
+  // Edit any text below to update your live website without touching HTML/CSS!
+  // Note: Single-line (//) comments are supported automatically by js/app.js.
+  // =========================================================================
+
+  // 1. TOP NAVIGATION BAR LINKS
+  "nav": {
+    "about": "Summary",
+    "experience": "Experience",
+    "projects": "Projects",
+    "skills": "Toolkit",
+    "academics": "Academics",
+    "contact": "Contact"
+  },
+
+  // 2. GITHUB PROJECTS AUTO-SYNC SETTINGS
+  "github": {
+    "username": "pranavv-patel",
+    // Add exact GitHub repo names here to pin them first as WIDE (2-column) cards:
+    "featured": [],
+    // Repositories listed here will be hidden from the Projects grid
+    "exclude": [
+      "pranavv-patel.github.io"
+    ]
+  },
+
+  // 3. HERO BANNER & RIGHT-SIDE DOSSIER CARD
+  "hero": {
+    "brand": "PRANAV.BI",
+    "badge": "Open to Business & Data Analyst Roles",
+    "name": "Pranav Patel",
+    "headline": "Business & Data Intelligence.",
+    "role": "Microsoft Excel · Power BI · SQL · Power Query · DAX · Workflow Automation",
+    "bio": "MBA Business Analytics candidate with hands-on experience in data validation, KPI reporting, CRM operations, and business intelligence dashboarding — transforming raw operational and sales datasets into actionable insights.",
+    "cta_primary": "Get In Touch →",
+    "cta_secondary": "⬇ Download Résumé",
+    "resume_file": "Resume.pdf",
+    "photo": "profile.png",
+    "email": "Pranavpatel.pps@gmail.com",
+    "phone": "+91 63533 51512",
+    "linkedin": "https://linkedin.com/in/pranav-patel-619130380",
+    "location": "Vadodara, Gujarat, India",
+
+    // 4 KPI Tiles displayed below your profile photo
+    "stats": [
+      { "value": "MBA", "label": "Business Analytics" },
+      { "value": "1,500+", "label": "Records Automated" },
+      { "value": "45", "label": "Day CRM Internship" },
+      { "value": "8+", "label": "Analytics Projects" }
+    ]
+  },
+
+  // 4. SECTION HEADERS (Use <span>...</span> for the italic serif accent words)
+  "sections": {
+    "about": {
+      "eyebrow": "01 // Professional Summary",
+      "title": "Business Understanding Meets <span>Data-Driven Execution</span>"
+    },
+    "experience": {
+      "eyebrow": "02 // Applied Experience",
+      "title": "Where I’ve <span>Applied It</span>"
+    },
+    "projects": {
+      "eyebrow": "03 // Projects & Analytical Work",
+      "title": "Things I’ve <span>Built</span>"
+    },
+    "skills": {
+      "eyebrow": "04 // Toolkit",
+      "title": "Skills & <span>Technologies</span>"
+    },
+    "education": {
+      "eyebrow": "05 // Academics & Certifications",
+      "title": "Education & <span>Recognition</span>"
+    },
+    "contact": {
+      "eyebrow": "06 // Contact",
+      "title": "Let’s Build Something Data-Driven",
+      "subtitle": "Open to Business Analyst, Data Analyst, and BI roles, as well as dashboarding and automation projects."
+    }
+  },
+
+  // 5. SUMMARY CARDS (Two-column Bento cards)
+  "about": [
+    "MBA Business Analytics candidate with hands-on experience in <strong>data validation, KPI reporting, CRM operations, and business intelligence dashboarding</strong>. Skilled in Microsoft Excel, Power BI, SQL, Power Query, DAX, and workflow automation.",
+    "Proven ability to translate raw operational and sales datasets into <strong>actionable business insights</strong>, streamline manual reporting processes, and support data-driven decision-making."
+  ],
+
+  // 6. WORK & INTERNSHIP EXPERIENCE
+  "experience": [
+    {
+      "title": "Business Development Associate Intern",
+      "company": "Knowledge Square LLP · DIGIESALE CRM",
+      "duration": "45-Day Internship",
+      "bullets": [
+        "Managed lead pipelines and follow-up tracking in <strong>DIGIESALE CRM</strong>, improving record accuracy, pipeline visibility, and sales process organization.",
+        "Analyzed prospect requirements and customer pain points to conduct tailored outreach and support structured data collection via LinkedIn and WhatsApp.",
+        "Coordinated live product demonstrations and automated marketing content scheduling using <strong>AI workflow tools</strong> to improve operational consistency."
+      ]
+    }
+  ],
+
+  // 7. SKILLS & INTERACTIVE FILTER TABS
+  "skills": [
+    {
+      "category": "Business & Data Analysis",
+      "short_label": "Data Analysis",
+      "items": [
+        "Data Cleaning", "Data Validation", "KPI Reporting",
+        "Requirement Analysis", "Process Optimization", "Numerical Analysis"
+      ]
+    },
+    {
+      "category": "BI & Reporting Tools",
+      "short_label": "BI & Excel",
+      "items": [
+        "Microsoft Excel", "Power Query", "Pivot Tables", "XLOOKUP", "VLOOKUP",
+        "Power BI", "DAX", "Data Modeling", "PowerPoint", "Google Sheets"
+      ]
+    },
+    {
+      "category": "Database & Automation",
+      "short_label": "SQL & Automation",
+      "items": [
+        "SQL", "PostgreSQL (Supabase)", "Google Apps Script", "n8n", "Workflow Automation"
+      ]
+    },
+    {
+      "category": "CRM & Business Operations",
+      "short_label": "CRM & Ops",
+      "items": [
+        "DIGIESALE CRM", "Lead Pipeline Management", "Stakeholder Communication", "Documentation"
+      ]
+    }
+  ],
+
+  // 8. ACADEMIC DEGREES
+  "education": [
+    {
+      "year": "2025 – 2027 (Expected)",
+      "degree": "MBA — Business Analytics",
+      "school": "Parul University, Gujarat, India"
+    },
+    {
+      "year": "2022 – 2025",
+      "degree": "Bachelor of Commerce (B.Com)",
+      "school": "Maharaja Sayajirao University, Gujarat, India"
+    }
+  ],
+
+  // 9. KEY CERTIFICATIONS & MILESTONES
+  "achievements": [
+    {
+      "icon": "🏆",
+      "text": "<strong>Certificate of Appreciation — Parul University (2026)</strong>: Awarded for designing and deploying the centralized Faculty & Student Performance Management System (70 faculty sheets, 1,500+ student records)."
+    },
+    {
+      "icon": "💼",
+      "text": "Completed a <strong>45-day Business Development Associate Internship at Knowledge Square LLP</strong>, managing DIGIESALE CRM pipelines, tailored outreach, and AI-automated marketing workflows."
+    }
+  ],
+
+  // 10. FOOTER TEXT
+  "footer": {
+    "text": "Built with ❤ & Data"
+  }
+}
