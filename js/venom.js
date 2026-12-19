@@ -666,8 +666,10 @@
     const visObs = new IntersectionObserver((entries) => {
       footerVisible = entries[0].isIntersecting;
       if (footerVisible) {
+        canvas.style.visibility = "visible";
         startLoop();
       } else {
+        canvas.style.visibility = "hidden";
         gl.clearColor(0, 0, 0, 0);
         gl.clear(gl.COLOR_BUFFER_BIT);
         root.classList.remove("venom-active");

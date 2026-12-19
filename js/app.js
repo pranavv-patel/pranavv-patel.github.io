@@ -282,9 +282,11 @@ async function loadResumeJSON() {
 
     // Load GitHub Repositories using username, featured list & exclude list from resume.json
     const ghUser = (data.github && data.github.username) || 'pranavv-patel';
-    const featuredRepos = (data.github && Array.isArray(data.github.featured)) ? data.github.featured : [];
+    const primaryRepos = (data.github && Array.isArray(data.github.primary))
+      ? data.github.primary
+      : ((data.github && Array.isArray(data.github.featured)) ? data.github.featured : []);
     const hiddenRepos = (data.github && data.github.exclude) || [`${ghUser}.github.io`, 'my-first-project'];
-    loadGitHubRepos(ghUser, featuredRepos, hiddenRepos);
+    loadGitHubRepos(ghUser, primaryRepos, hiddenRepos);
 
   } catch (err) {
     console.warn('Using fallback HTML content (resume.json notice):', err.message);
@@ -301,15 +303,15 @@ async function loadGitHubRepos(githubUser, featuredNames = [], excludedNames = [
     let repos = await res.json();
     repos = repos.filter((r) => !excludedNames.includes(r.name) && !r.name.startsWith('.'));
 
-    // Sort: featured repos appear first in the exact order listed in resume.json
-    const featuredLower = featuredNames.map((n) => n.toLowerCase());
+    // Helper: A repo is Primary if it has the "primary" topic on GitHub
+    const hasPrimaryTopic = (repo) =>
+      Array.isArray(repo.topics) && repo.topics.some((t) => t.toLowerCase() === 'primary');
+
+    // Sort: repos tagged with GitHub topic "primary" appear first
     repos.sort((a, b) => {
-      const idxA = featuredLower.indexOf(a.name.toLowerCase());
-      const idxB = featuredLower.indexOf(b.name.toLowerCase());
-      if (idxA !== -1 && idxB !== -1) return idxA - idxB;
-      if (idxA !== -1) return -1;
-      if (idxB !== -1) return 1;
-      return 0;
+      const pA = hasPrimaryTopic(a) ? 1 : 0;
+      const pB = hasPrimaryTopic(b) ? 1 : 0;
+      return pB - pA;
     });
 
     projectsGrid.innerHTML = '';
@@ -319,17 +321,19 @@ async function loadGitHubRepos(githubUser, featuredNames = [], excludedNames = [
     }
 
     repos.forEach((repo) => {
-      const isFeatured = featuredLower.includes(repo.name.toLowerCase());
-      const imgUrl = `https://raw.githubusercontent.com/${githubUser}/${repo.name}/main/screenshot.png`;
+      const isPrimary = hasPrimaryTopic(repo);
+      const branch = repo.default_branch || 'main';
+      const imgUrl = `https://raw.githubusercontent.com/${githubUser}/${repo.name}/${branch}/screenshot.png`;
       const fallback = 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80';
-      const tags = (repo.topics && repo.topics.length)
-        ? repo.topics.slice(0, isFeatured ? 6 : 4).map((t) => `<span>${t}</span>`).join('')
+      const visibleTopics = (repo.topics || []).filter((t) => t.toLowerCase() !== 'primary');
+      const tags = visibleTopics.length
+        ? visibleTopics.slice(0, isPrimary ? 5 : 2).map((t) => `<span>${t}</span>`).join('')
         : (repo.language ? `<span>${repo.language}</span>` : '');
 
       projectsGrid.insertAdjacentHTML('beforeend', `
-        <article class="panel proj-card ${isFeatured ? 'proj-featured' : ''} reveal in">
+        <article class="panel proj-card ${isPrimary ? 'proj-primary' : 'proj-secondary'} reveal in">
           <div class="proj-img"><img src="${imgUrl}" alt="${repo.name}" loading="lazy" onerror="this.src='${fallback}'"></div>
-          ${isFeatured ? '<span class="proj-badge">★ Featured Project</span>' : ''}
+          ${isPrimary ? '<span class="proj-badge">★ Primary Project</span>' : ''}
           <h3>${repo.name.replace(/[-_]/g, ' ')}</h3>
           <p>${repo.description || 'Data analysis and business intelligence solution.'}</p>
           <div class="proj-tags">${tags}</div>

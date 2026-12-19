@@ -18,9 +18,10 @@
   // 2. GITHUB PROJECTS AUTO-SYNC SETTINGS
   "github": {
     "username": "pranavv-patel",
-    // Add exact GitHub repo names here to pin them first as WIDE (2-column) cards:
-    "featured": [],
-    // Repositories listed here will be hidden from the Projects grid
+    // Primary vs Secondary is controlled directly on GitHub!
+    // Add the topic "primary" under About (gear icon) on any repo to make it a LARGE 2x2 Primary card.
+    // All other public repos automatically appear as compact 1x1 Secondary cards below.
+    // Repositories listed here will be hidden from the Projects grid:
     "exclude": [
       "pranavv-patel.github.io"
     ]
